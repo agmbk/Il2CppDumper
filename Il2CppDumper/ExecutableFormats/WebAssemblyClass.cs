@@ -1,9 +1,8 @@
-﻿namespace Il2CppDumper
+﻿namespace Il2CppDumper;
+
+public class DataSection
 {
-    public class DataSection
-    {
-        public uint Index;
-        public uint Offset;
-        public byte[] Data;
-    }
+    public byte[] Data;
+    public uint Index;
+    public uint Offset;
 }

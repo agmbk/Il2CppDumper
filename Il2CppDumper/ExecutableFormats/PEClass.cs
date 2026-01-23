@@ -1,138 +1,141 @@
 ﻿using System;
 
-namespace Il2CppDumper
+namespace Il2CppDumper;
+
+public class DosHeader
 {
-    public class DosHeader
-    {
-        public ushort Magic;
-        public ushort Cblp;
-        public ushort Cp;
-        public ushort Crlc;
-        public ushort Cparhdr;
-        public ushort Minalloc;
-        public ushort Maxalloc;
-        public ushort Ss;
-        public ushort Sp;
-        public ushort Csum;
-        public ushort Ip;
-        public ushort Cs;
-        public ushort Lfarlc;
-        public ushort Ovno;
-        [ArrayLength(Length = 4)]
-        public ushort[] Res;
-        public ushort Oemid;
-        public ushort Oeminfo;
-        [ArrayLength(Length = 10)]
-        public ushort[] Res2;
-        public uint Lfanew;
-    }
+    public ushort Cblp;
+    public ushort Cp;
+    public ushort Cparhdr;
+    public ushort Crlc;
+    public ushort Cs;
+    public ushort Csum;
+    public ushort Ip;
+    public uint Lfanew;
+    public ushort Lfarlc;
+    public ushort Magic;
+    public ushort Maxalloc;
+    public ushort Minalloc;
+    public ushort Oemid;
+    public ushort Oeminfo;
+    public ushort Ovno;
 
-    public class FileHeader
-    {
-        public ushort Machine;
-        public ushort NumberOfSections;
-        public uint TimeDateStamp;
-        public uint PointerToSymbolTable;
-        public uint NumberOfSymbols;
-        public ushort SizeOfOptionalHeader;
-        public ushort Characteristics;
-    }
+    [ArrayLength(Length = 4)] public ushort[] Res;
 
-    public class OptionalHeader
-    {
-        public ushort Magic;
-        public byte MajorLinkerVersion;
-        public byte MinorLinkerVersion;
-        public uint SizeOfCode;
-        public uint SizeOfInitializedData;
-        public uint SizeOfUninitializedData;
-        public uint AddressOfEntryPoint;
-        public uint BaseOfCode;
-        public uint BaseOfData;
-        public uint ImageBase;
-        public uint SectionAlignment;
-        public uint FileAlignment;
-        public ushort MajorOperatingSystemVersion;
-        public ushort MinorOperatingSystemVersion;
-        public ushort MajorImageVersion;
-        public ushort MinorImageVersion;
-        public ushort MajorSubsystemVersion;
-        public ushort MinorSubsystemVersion;
-        public uint Win32VersionValue;
-        public uint SizeOfImage;
-        public uint SizeOfHeaders;
-        public uint CheckSum;
-        public ushort Subsystem;
-        public ushort DllCharacteristics;
-        public uint SizeOfStackReserve;
-        public uint SizeOfStackCommit;
-        public uint SizeOfHeapReserve;
-        public uint SizeOfHeapCommit;
-        public uint LoaderFlags;
-        public uint NumberOfRvaAndSizes;
-        //public DataDirectory[] DataDirectory;
-    }
+    [ArrayLength(Length = 10)] public ushort[] Res2;
 
-    public class OptionalHeader64
-    {
-        public ushort Magic;
-        public byte MajorLinkerVersion;
-        public byte MinorLinkerVersion;
-        public uint SizeOfCode;
-        public uint SizeOfInitializedData;
-        public uint SizeOfUninitializedData;
-        public uint AddressOfEntryPoint;
-        public uint BaseOfCode;
-        public ulong ImageBase;
-        public uint SectionAlignment;
-        public uint FileAlignment;
-        public ushort MajorOperatingSystemVersion;
-        public ushort MinorOperatingSystemVersion;
-        public ushort MajorImageVersion;
-        public ushort MinorImageVersion;
-        public ushort MajorSubsystemVersion;
-        public ushort MinorSubsystemVersion;
-        public uint Win32VersionValue;
-        public uint SizeOfImage;
-        public uint SizeOfHeaders;
-        public uint CheckSum;
-        public ushort Subsystem;
-        public ushort DllCharacteristics;
-        public ulong SizeOfStackReserve;
-        public ulong SizeOfStackCommit;
-        public ulong SizeOfHeapReserve;
-        public ulong SizeOfHeapCommit;
-        public uint LoaderFlags;
-        public uint NumberOfRvaAndSizes;
-        //public DataDirectory[] DataDirectory;
-    }
+    public ushort Sp;
+    public ushort Ss;
+}
 
-    /*public class DataDirectory
-    {
-        public uint VirtualAddress;
-        public uint Size;
-    }*/
+public class FileHeader
+{
+    public ushort Characteristics;
+    public ushort Machine;
+    public ushort NumberOfSections;
+    public uint NumberOfSymbols;
+    public uint PointerToSymbolTable;
+    public ushort SizeOfOptionalHeader;
+    public uint TimeDateStamp;
+}
 
-    public class SectionHeader
-    {
-        [ArrayLength(Length = 8)]
-        public byte[] Name;
-        public uint VirtualSize;
-        public uint VirtualAddress;
-        public uint SizeOfRawData;
-        public uint PointerToRawData;
-        public uint PointerToRelocations;
-        public uint PointerToLinenumbers;
-        public ushort NumberOfRelocations;
-        public ushort NumberOfLinenumbers;
-        public uint Characteristics;
-    }
+public class OptionalHeader
+{
+    public uint AddressOfEntryPoint;
+    public uint BaseOfCode;
+    public uint BaseOfData;
+    public uint CheckSum;
+    public ushort DllCharacteristics;
+    public uint FileAlignment;
+    public uint ImageBase;
+    public uint LoaderFlags;
+    public ushort Magic;
+    public ushort MajorImageVersion;
+    public byte MajorLinkerVersion;
+    public ushort MajorOperatingSystemVersion;
+    public ushort MajorSubsystemVersion;
+    public ushort MinorImageVersion;
+    public byte MinorLinkerVersion;
+    public ushort MinorOperatingSystemVersion;
+    public ushort MinorSubsystemVersion;
+    public uint NumberOfRvaAndSizes;
+    public uint SectionAlignment;
+    public uint SizeOfCode;
+    public uint SizeOfHeaders;
+    public uint SizeOfHeapCommit;
+    public uint SizeOfHeapReserve;
+    public uint SizeOfImage;
+    public uint SizeOfInitializedData;
+    public uint SizeOfStackCommit;
+    public uint SizeOfStackReserve;
+    public uint SizeOfUninitializedData;
+    public ushort Subsystem;
 
-    [Flags]
-    public enum SectionCharacteristics : uint
-    {
-        IMAGE_SCN_MEM_EXECUTE = 0x20000000,
-        IMAGE_SCN_MEM_READ = 0x40000000,
-        IMAGE_SCN_MEM_WRITE = 0x80000000
-    }
+    public uint Win32VersionValue;
+    //public DataDirectory[] DataDirectory;
+}
+
+public class OptionalHeader64
+{
+    public uint AddressOfEntryPoint;
+    public uint BaseOfCode;
+    public uint CheckSum;
+    public ushort DllCharacteristics;
+    public uint FileAlignment;
+    public ulong ImageBase;
+    public uint LoaderFlags;
+    public ushort Magic;
+    public ushort MajorImageVersion;
+    public byte MajorLinkerVersion;
+    public ushort MajorOperatingSystemVersion;
+    public ushort MajorSubsystemVersion;
+    public ushort MinorImageVersion;
+    public byte MinorLinkerVersion;
+    public ushort MinorOperatingSystemVersion;
+    public ushort MinorSubsystemVersion;
+    public uint NumberOfRvaAndSizes;
+    public uint SectionAlignment;
+    public uint SizeOfCode;
+    public uint SizeOfHeaders;
+    public ulong SizeOfHeapCommit;
+    public ulong SizeOfHeapReserve;
+    public uint SizeOfImage;
+    public uint SizeOfInitializedData;
+    public ulong SizeOfStackCommit;
+    public ulong SizeOfStackReserve;
+    public uint SizeOfUninitializedData;
+    public ushort Subsystem;
+
+    public uint Win32VersionValue;
+    //public DataDirectory[] DataDirectory;
+}
+
+/*public class DataDirectory
+{
+    public uint VirtualAddress;
+    public uint Size;
+}*/
+
+public class SectionHeader
+{
+    public uint Characteristics;
+
+    [ArrayLength(Length = 8)] public byte[] Name;
+
+    public ushort NumberOfLinenumbers;
+    public ushort NumberOfRelocations;
+    public uint PointerToLinenumbers;
+    public uint PointerToRawData;
+    public uint PointerToRelocations;
+    public uint SizeOfRawData;
+    public uint VirtualAddress;
+    public uint VirtualSize;
+}
+
+[Flags]
+public enum SectionCharacteristics : uint
+{
+    IMAGE_SCN_MEM_EXECUTE = 0x20000000,
+    IMAGE_SCN_MEM_READ = 0x40000000,
+    IMAGE_SCN_MEM_WRITE = 0x80000000
 }

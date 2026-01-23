@@ -1,27 +1,26 @@
-﻿namespace Il2CppDumper
+﻿namespace Il2CppDumper;
+
+public class MachoSection
 {
-    public class MachoSection
-    {
-        public string sectname;
-        public uint addr;
-        public uint size;
-        public uint offset;
-        public uint flags;
-    }
+    public uint addr;
+    public uint flags;
+    public uint offset;
+    public string sectname;
+    public uint size;
+}
 
-    public class MachoSection64Bit
-    {
-        public string sectname;
-        public ulong addr;
-        public ulong size;
-        public ulong offset;
-        public uint flags;
-    }
+public class MachoSection64Bit
+{
+    public ulong addr;
+    public uint flags;
+    public ulong offset;
+    public string sectname;
+    public ulong size;
+}
 
-    public class Fat
-    {
-        public uint offset;
-        public uint size;
-        public uint magic;
-    }
+public class Fat
+{
+    public uint magic;
+    public uint offset;
+    public uint size;
 }
